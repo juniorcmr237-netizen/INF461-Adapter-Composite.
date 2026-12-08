@@ -22,12 +22,11 @@ class Client {
   + afficherBibliotheque(e : ElementBibliotheque) : void
 }
 
-Document ..|> ElementBibliotheque : « réalise »
-CollectionDocuments ..|> ElementBibliotheque : « réalise »
-CollectionDocuments "1" *--> "0..*" ElementBibliotheque : « contient »
-composition récursive
-Client --> ElementBibliotheque : « utilise »
-interface commune
+Document ..|> ElementBibliotheque : "réalise"
+CollectionDocuments ..|> ElementBibliotheque : "réalise"
+CollectionDocuments "1" *--> "0..*" ElementBibliotheque : "contient (récursif)"
+Client ..> ElementBibliotheque : "utilise l'interface commune"
+
 note bottom of CollectionDocuments
 Une collection contient des documents
 et/ou d'autres collections.
