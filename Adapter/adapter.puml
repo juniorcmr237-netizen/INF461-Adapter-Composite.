@@ -20,12 +20,10 @@ class MoteurPdf {
   + genererDocument(contenu : String) : void
 }
 
-Application --> Exporteur : « utilise »
-contrat
-AdaptateurPdf ..|> Exporteur : « réalise »
-implements
-AdaptateurPdf *--> MoteurPdf : « adapte et délègue »
-composition
+Application --> Exporteur : "utilise / dépend du contrat"
+AdaptateurPdf ..|> Exporteur : "réalise / implémente"
+AdaptateurPdf --> MoteurPdf : "délègue l'appel adapté"
+
 note right of AdaptateurPdf
 Traduit exporter() en
 genererDocument().
