@@ -1,0 +1,33 @@
+@startuml
+title ADAPTER — Export de documents
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+left to right direction
+
+class Application {
+  - exporteur : Exporteur
+  + lancerExport(contenu : String) : void
+}
+interface Exporteur {
+  + exporter(contenu : String) : void
+}
+class AdaptateurPdf {
+  - moteur : MoteurPdf
+  + AdaptateurPdf(moteur : MoteurPdf)
+  + exporter(contenu : String) : void
+}
+class MoteurPdf {
+  + genererDocument(contenu : String) : void
+}
+
+Application --> Exporteur : « utilise »
+contrat
+AdaptateurPdf ..|> Exporteur : « réalise »
+implements
+AdaptateurPdf *--> MoteurPdf : « adapte et délègue »
+composition
+note right of AdaptateurPdf
+Traduit exporter() en
+genererDocument().
+end note
+@enduml

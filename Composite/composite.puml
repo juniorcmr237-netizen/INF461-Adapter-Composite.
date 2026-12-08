@@ -1,0 +1,35 @@
+@startuml
+title COMPOSITE — Bibliothèque numérique
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+left to right direction
+
+interface ElementBibliotheque {
+  + afficher(indentation : String) : void
+}
+class Document {
+  - titre : String
+  + afficher(indentation : String) : void
+}
+class CollectionDocuments {
+  - nom : String
+  - elements : List<ElementBibliotheque>
+  + ajouter(e : ElementBibliotheque) : void
+  + retirer(e : ElementBibliotheque) : void
+  + afficher(indentation : String) : void
+}
+class Client {
+  + afficherBibliotheque(e : ElementBibliotheque) : void
+}
+
+Document ..|> ElementBibliotheque : « réalise »
+CollectionDocuments ..|> ElementBibliotheque : « réalise »
+CollectionDocuments "1" *--> "0..*" ElementBibliotheque : « contient »
+composition récursive
+Client --> ElementBibliotheque : « utilise »
+interface commune
+note bottom of CollectionDocuments
+Une collection contient des documents
+et/ou d'autres collections.
+end note
+@enduml
