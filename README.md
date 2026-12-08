@@ -1,0 +1,1 @@
+# INF461-Adapter-Composite.
