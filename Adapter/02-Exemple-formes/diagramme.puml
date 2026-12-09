@@ -1,0 +1,40 @@
+@startuml
+title ADAPTER — Compatibilité des formes géométriques
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class Programme {
+  +calculer(forme : Forme) : void
+}
+interface Forme {
+  +aire() : double
+  +perimetre() : double
+}
+class Cercle {
+  -rayon : double
+  +aire() : double
+  +perimetre() : double
+}
+class AdaptateurRectangle {
+  -rectangle : RectangleAncien
+  +aire() : double
+  +perimetre() : double
+}
+class RectangleAncien {
+  -largeur : double
+  -hauteur : double
+  +surface() : double
+  +contour() : double
+}
+
+Programme ..> Forme : utilise
+Forme <|.. Cercle : implémente
+Forme <|.. AdaptateurRectangle : implémente
+AdaptateurRectangle --> RectangleAncien : traduit les appels
+
+note bottom of AdaptateurRectangle
+aire() appelle surface()
+perimetre() appelle contour()
+end note
+@enduml
