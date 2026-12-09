@@ -1,0 +1,33 @@
+@startuml
+title COMPOSITE — Composition d'un texte
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface Texte {
+  +longueur() : int
+  +afficher() : void
+}
+class Paragraphe {
+  -contenu : String
+  +longueur() : int
+  +afficher() : void
+}
+class Section {
+  -titre : String
+  -sousSections : List<Texte>
+  +longueur() : int
+  +afficher() : void
+  +ajouter(t : Texte) : void
+  +retirer(t : Texte) : void
+}
+
+Texte <|.. Paragraphe : réalise
+Texte <|.. Section : réalise
+Section "1" *--> "0..*" Texte : contient récursivement
+
+note right of Section
+Une section regroupe des paragraphes
+et/ou d'autres sections.
+end note
+@enduml
