@@ -1,0 +1,34 @@
+@startuml
+title COMPOSITE — Arborescence de stockage
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface ElementStockage {
+  +decrire() : void
+  +taille() : long
+}
+class Fichier {
+  -nom : String
+  -octets : long
+  +decrire() : void
+  +taille() : long
+}
+class Dossier {
+  -nom : String
+  -elements : List<ElementStockage>
+  +ajouter(e : ElementStockage) : void
+  +supprimer(e : ElementStockage) : void
+  +decrire() : void
+  +taille() : long
+}
+
+ElementStockage <|.. Fichier : réalise
+ElementStockage <|.. Dossier : réalise
+Dossier "1" *--> "0..*" ElementStockage : possède / contient
+
+note right of Dossier
+Un dossier peut contenir des fichiers
+et d'autres dossiers.
+end note
+@enduml
