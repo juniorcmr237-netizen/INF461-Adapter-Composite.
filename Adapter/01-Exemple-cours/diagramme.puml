@@ -1,0 +1,38 @@
+@startuml
+title ADAPTER — Publication de documents web
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class ServeurWeb {
+  +publier(doc : Document) : void
+}
+interface Document {
+  +definirContenu(texte : String) : void
+  +obtenirLongueur() : int
+}
+class DocumentHtml {
+  -contenu : String
+  +definirContenu(texte : String) : void
+  +obtenirLongueur() : int
+}
+class AdaptateurPdf {
+  -moteur : MoteurPdf
+  +definirContenu(texte : String) : void
+  +obtenirLongueur() : int
+}
+class MoteurPdf {
+  +injecterTexte(texte : String) : void
+  +compterCaracteres() : int
+}
+
+ServeurWeb ..> Document : utilise
+Document <|.. DocumentHtml : implémente
+Document <|.. AdaptateurPdf : implémente
+AdaptateurPdf --> MoteurPdf : délègue / adapte
+
+note right of AdaptateurPdf
+Traduit le contrat Document
+vers les opérations du moteur PDF.
+end note
+@enduml
