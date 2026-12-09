@@ -1,0 +1,34 @@
+@startuml
+title ADAPTER — Importation de relevés CSV
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class ApplicationComptable {
+  +importer(source : SourceDonnees) : void
+}
+interface SourceDonnees {
+  +lireLignes() : List<String>
+}
+class SourceNative {
+  +lireLignes() : List<String>
+}
+class AdaptateurCsv {
+  -lecteur : LecteurCsvLegacy
+  +lireLignes() : List<String>
+}
+class LecteurCsvLegacy {
+  +ouvrirFichier() : void
+  +lireEnregistrements() : String[]
+}
+
+ApplicationComptable ..> SourceDonnees : consomme
+SourceDonnees <|.. SourceNative : implémente
+SourceDonnees <|.. AdaptateurCsv : implémente
+AdaptateurCsv --> LecteurCsvLegacy : convertit le résultat
+
+note right of AdaptateurCsv
+Convertit le tableau historique
+en liste attendue par l'application.
+end note
+@enduml
